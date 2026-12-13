@@ -1,0 +1,45 @@
+name: AUREX Desktop Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: Build Windows x64
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Compile desktop application
+        run: npm run tauri build
+
+      - name: Upload AUREX executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: aurex-windows-x64
+          path: src-tauri/target/release/aurex.exe
+          if-no-files-found: error
+          retention-days: 14
