@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import {
   Aperture, ArrowDownToLine, ArrowLeft, ArrowRight, AudioLines, BadgeCheck,
   Bell, Check, ChevronDown, ChevronRight, CircleHelp, Clapperboard, Clock3,
-  Command, Film, FolderOpen, Gauge, Grid2X2, Image, Layers3, ListVideo,
-  Maximize2, Mic2, MoreHorizontal, Music2, Play, Plus, Scissors, Search,
+  Command, Film, FolderOpen, Grid2X2, Image, Layers3, ListVideo,
+  Maximize2, Mic2, MoreHorizontal, Music2, Play, Plus, Scissors,
   Settings2, Sparkles, Upload, WandSparkles, Waves, Zap
 } from "lucide-react";
 
